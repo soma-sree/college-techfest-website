@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore College TechFest — a celebration of technology, creativity, innovation, and teamwork." />
+  <title>TECHNOVA — College TechFest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b17;
+      --surface: #111426;
+      --surface-2: #171b31;
+      --text: #f5f6ff;
+      --muted: #a6abc5;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --cyan: #22d3ee;
+      --line: rgba(255,255,255,.1);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: "DM Sans", sans-serif; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, 90%); margin: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #c4b5fd; text-transform: uppercase; letter-spacing: 2px;
+      font-size: .75rem; font-weight: 700;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--cyan); }
+    .gradient-text {
+      background: linear-gradient(100deg, #a78bfa, #f472b6 55%, #67e8f9);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      border: 0; border-radius: 999px; padding: 13px 22px;
+      font-weight: 700; cursor: pointer; transition: .25s ease;
+    }
+    .btn-primary { background: linear-gradient(100deg, var(--purple), var(--pink)); color: white; box-shadow: 0 10px 30px #8b5cf633; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px #ec489944; }
+    .btn-outline { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+    header {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px);
+      background: rgba(9,11,23,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 1px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--pink)); font-size: 1.1rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: white; }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 1.6rem; cursor: pointer; }
+    .hero {
+      min-height: 680px; display: grid; align-items: center; position: relative;
+      background:
+        radial-gradient(ellipse at 75% 25%, #6d28d933 0, transparent 40%),
+        radial-gradient(ellipse at 20% 75%, #0891b233 0, transparent 35%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding: 80px 0; }
+    .hero h1 { font: 700 clamp(3.3rem, 7vw, 6.5rem)/.98 "Space Grotesk", sans-serif; letter-spacing: -4px; margin: 22px 0; }
+    .hero p { max-width: 550px; color: var(--muted); font-size: 1.08rem; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-meta { display: flex; gap: 25px; flex-wrap: wrap; margin-top: 38px; color: var(--muted); font-size: .88rem; }
+    .hero-meta strong { display: block; color: white; font-size: 1rem; }
+    .hero-art { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .orb {
+      width: min(370px, 75vw); aspect-ratio: 1; border-radius: 50%; position: relative;
+      background: radial-gradient(circle at 30% 25%, #f0abfc, #8b5cf6 35%, #312e81 65%, #0e1022 75%);
+      box-shadow: 0 0 90px #8b5cf655, inset -25px -30px 65px #090b17aa;
+      animation: float 6s ease-in-out infinite;
+    }
+    .orb::before, .orb::after { content: ""; position: absolute; border: 1px solid #c4b5fd66; border-radius: 50%; inset: -35px; transform: rotate(-25deg) scaleY(.4); }
+    .orb::after { inset: -65px; transform: rotate(35deg) scaleY(.28); border-color: #22d3ee66; }
+    .orb-core { position: absolute; inset: 36%; border-radius: 50%; background: #e0f2fe; filter: blur(30px); opacity: .65; }
+    .floating-card {
+      position: absolute; padding: 15px 18px; border: 1px solid var(--line);
+      border-radius: 16px; background: #15182be8; backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px #0005; animation: float 5s ease-in-out infinite;
+    }
+    .floating-card small { color: var(--muted); display: block; }
+    .floating-card strong { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; }
+    .fc-one { top: 12%; left: 0; } .fc-two { bottom: 12%; right: 0; animation-delay: -2s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    section { padding: 100px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 42px; }
+    .section-head h2 { font: 700 clamp(2.1rem, 4vw, 3.5rem)/1.1 "Space Grotesk", sans-serif; margin-top: 14px; letter-spacing: -1.5px; }
+    .section-head p { max-width: 470px; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .about-panel { padding: 35px; border-radius: var(--radius); background: linear-gradient(145deg, #171b31, #101222); border: 1px solid var(--line); }
+    .about-panel h3 { font: 600 1.5rem "Space Grotesk", sans-serif; margin: 18px 0 10px; }
+    .about-panel p { color: var(--muted); }
+    .icon-box { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #8b5cf622; color: #c4b5fd; font-size: 1.5rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 25px; }
+    .stat { padding: 23px; text-align: center; background: #111426; border: 1px solid var(--line); border-radius: 18px; }
+    .stat strong { display: block; font: 700 2rem "Space Grotesk", sans-serif; color: #c4b5fd; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+    .events { background: linear-gradient(180deg, transparent, #11142666, transparent); }
+    .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .event-card { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); transition: .25s; }
+    .event-card:hover { transform: translateY(-7px); border-color: #8b5cf677; }
+    .event-visual { height: 180px; display: grid; place-items: center; font-size: 3.5rem; position: relative; overflow: hidden; }
+    .visual-purple { background: radial-gradient(circle at 30% 30%, #c4b5fd, #6d28d9 55%, #1e1b4b); }
+    .visual-blue { background: radial-gradient(circle at 30% 30%, #67e8f9, #0369a1 55%, #082f49); }
+    .visual-pink { background: radial-gradient(circle at 30% 30%, #f9a8d4, #be185d 55%, #500724); }
+    .visual-green { background: radial-gradient(circle at 30% 30%, #86efac, #15803d 55%, #052e16); }
+    .visual-orange { background: radial-gradient(circle at 30% 30%, #fdba74, #c2410c 55%, #431407); }
+    .visual-cyan { background: radialial-gradient(circle at 30% 30%, #a5f3fc, #0891b2 55%, #164e63); background: radial-gradient(circle at 30% 30%, #a5f3fc, #0891b2 55%, #164e63); }
+    .event-content { padding: 24px; }
+    .tag { display: inline-block; padding: 5px 10px; font-size: .72rem; color: #c4b5fd; background: #8b5cf622; border-radius: 99px; margin-bottom: 12px; }
+    .event-content h3 { font: 600 1.3rem "Space Grotesk", sans-serif; margin-bottom: 8px; }
+    .event-content p { color: var(--muted); font-size: .9rem; margin-bottom: 17px; }
+    .event-link { color: #c4b5fd; font-weight: 700; font-size: .88rem; }
+    .schedule-wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; align-items: start; }
+    .schedule-intro p { color: var(--muted); margin: 20px 0 28px; }
+    .timeline { border-left: 1px solid #8b5cf655; padding-left: 25px; }
+    .time-item { position: relative; padding: 0 0 28px 10px; }
+    .time-item::before { content: ""; position: absolute; left: -32px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 5px #ec489922; }
+    .time-item time { color: #c4b5fd; font-size: .82rem; font-weight: 700; }
+    .time-item h3 { font: 600 1.15rem "Space Grotesk", sans-serif; margin: 4px 0; }
+    .time-item p { color: var(--muted); font-size: .9rem; }
+    .cta-box { padding: 65px 35px; border-radius: 30px; text-align: center; border: 1px solid #a78bfa44; background: radial-gradient(ellipse at top, #6d28d933, transparent 60%), #111426; }
+    .cta-box h2 { font: 700 clamp(2.2rem, 5vw, 4rem)/1.1 "Space Grotesk", sans-serif; margin: 15px 0; }
+    .cta-box p { max-width: 600px; color: var(--muted); margin: 0 auto 25px; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--muted); margin-top: 12px; font-size: .92rem; }
+    footer { padding: 35px 0; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .socials { display: flex; gap: 18px; }
+    .socials a:hover { color: white; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-inline: auto; } .hero-actions, .hero-meta { justify-content: center; }
+      .hero-art { min-height: 350px; }
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+      .schedule-wrap { grid-template-columns: 1fr; gap: 30px; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 650px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 22px 5%; background: #0d1020; border-bottom: 1px solid var(--line); flex-direction: column; align-items: start; }
+      .nav-links.open { display: flex; } .menu-toggle { display: block; }
+      .nav .btn { display: none; }
+      .hero { min-height: auto; } .hero-grid { padding: 65px 0 35px; }
+      .hero h1 { letter-spacing: -2px; } .hero-art { min-height: 300px; }
+      .fc-one { left: 3%; top: 8%; } .fc-two { right: 2%; bottom: 7%; }
+      section { padding: 70px 0; }
+      .about-grid, .event-grid, .faq-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .about-panel { padding: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span> TECHNOVA</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="#register">Join the Fest <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">The college tech festival</span>
+          <h1>Ideas today.<br><span class="gradient-text">Impact tomorrow.</span></h1>
+          <p>Step into a world of technology, creativity, and bold ideas. Meet curious minds, challenge yourself, and turn your imagination into something extraordinary.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#events">Explore Events <span>→</span></a>
+            <a class="btn btn-outline" href="#about">Discover TechFest</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Innovation</strong>Think beyond limits</div>
+            <div><strong>Competition</strong>Show what you can do</div>
+            <div><strong>Community</strong>Build together</div>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Abstract glowing tech festival artwork">
+          <div class="orb"><div class="orb-core"></div></div>
+          <div class="floating-card fc-one"><small>One big idea</small><strong>Infinite possibilities ✨</strong></div>
+          <div class="floating-card fc-two"><small>Ready to create?</small><strong>Let's make it happen ↗</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">More than a festival</span><h2>Where curiosity<br><span class="gradient-text">meets possibility.</span></h2></div>
+          <p>TechFest brings students together to explore emerging ideas, learn from one another, and celebrate the power of technology and teamwork.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-panel reveal"><div class="icon-box">⚡</div><h3>Learn by doing</h3><p>Take on hands-on challenges, experiment with new concepts, and discover skills outside the classroom.</p></article>
+          <article class="about-panel reveal"><div class="icon-box">🚀</div><h3>Build what matters</h3><p>Turn creative thinking into prototypes, projects, and solutions. Share your ideas and get inspired by others.</p></article>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><strong>01</strong><span>Campus community</span></div>
+          <div class="stat"><strong>∞</strong><span>Ideas to explore</span></div>
+          <div class="stat"><strong>100%</strong><span>Team spirit</span></div>
+          <div class="stat"><strong>YOU</strong><span>Make the difference</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="events" id="events">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Find your challenge</span><h2>Explore the <span class="gradient-text">event lineup.</span></h2></div>
+          <p>From code to creativity, find an event that sparks your interest. These are sample categories—replace them with your confirmed festival events.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event-card reveal"><div class="event-visual visual-purple">⌘</div><div class="event-content"><span class="tag">TECH • CODING</span><h3>CodeStorm</h3><p>Think fast, solve problems, and turn logic into working code.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+          <article class="event-card reveal"><div class="event-visual visual-blue">🤖</div><div class="event-content"><span class="tag">TECH • ROBOTICS</span><h3>RoboRush</h3><p>Build, test, and bring your robotic ideas to life in a challenge.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+          <article class="event-card reveal"><div class="event-visual visual-pink">🎨</div><div class="event-content"><span class="tag">CREATIVE • DESIGN</span><h3>Pixel Perfect</h3><p>Show your design instincts and create something memorable.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+          <article class="event-card reveal"><div class="event-visual visual-green">💡</div><div class="event-content"><span class="tag">INNOVATION</span><h3>Idea Ignite</h3><p>Pitch a bold idea, explain the impact, and inspire the room.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+          <article class="event-card reveal"><div class="event-visual visual-orange">🎮</div><div class="event-content"><span class="tag">GAMING • ESPORTS</span><h3>Game Arena</h3><p>Bring your strategy, teamwork, and competitive spirit.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+          <article class="event-card reveal"><div class="event-visual visual-cyan">🔐</div><div class="event-content"><span class="tag">TECH • CYBER</span><h3>CyberQuest</h3><p>Put your security mindset and digital detective skills to the test.</p><a class="event-link" href="#register">Event details ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container schedule-wrap">
+        <div class="schedule-intro reveal">
+          <span class="eyebrow">Plan your experience</span>
+          <h2 style="font:700 clamp(2.3rem,4vw,3.6rem)/1.1 'Space Grotesk',sans-serif;margin-top:15px;">A day full of <span class="gradient-text">possibilities.</span></h2>
+          <p>Here's a sample festival flow. Add the official timings, dates, venues, and event-specific schedule once finalized by the organizing team.</p>
+          <a href="#register" class="btn btn-outline">Get festival updates ↗</a>
+        </div>
+        <div class="timeline reveal">
+          <div class="time-item"><time>09:00 AM</time><h3>Welcome & Opening</h3><p>Kick off the festival, meet the community, and get ready for the day.</p></div>
+          <div class="time-item"><time>10:00 AM</time><h3>Events Go Live</h3><p>Competitions, workshops, challenges, and creative sessions begin.</p></div>
+          <div class="time-item"><time>01:00 PM</time><h3>Connect & Collaborate</h3><p>Take a break, connect with participants, and exchange ideas.</p></div>
+          <div class="time-item"><time>03:00 PM</time><h3>Finals & Showcase</h3><p>Watch the finalists, discover projects, and cheer for your favorites.</p></div>
+          <div class="time-item"><time>05:00 PM</time><h3>Awards & Closing</h3><p>Celebrate achievements, share highlights, and close on a high note.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="eyebrow">Your next big moment starts here</span>
+          <h2>Curious minds.<br><span class="gradient-text">Unforgettable experiences.</span></h2>
+          <p>Bring your ideas, your energy, and your team. Be part of a festival where learning meets excitement.</p>
+          <a class="btn btn-primary" href="#contact">Registration & Updates <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Need to know?</span><h2>Quick <span class="gradient-text">answers.</span></h2></div><p>Update these FAQs with the official participation and registration guidelines.</p></div>
+        <div class="faq-grid">
+          <details class="reveal"><summary>Who can participate?</summary><p>Add the festival's eligibility rules here—for example, whether participation is open to all college students or limited to your institution.</p></details>
+          <details class="reveal"><summary>How do I register for an event?</summary><p>Registration will be available through the event registration process. Add your official form or website registration link here.</p></details>
+          <details class="reveal"><summary>Can I participate in a team?</summary><p>Team participation depends on each event's rules. Check the event details for team size and member requirements.</p></details>
+          <details class="reveal"><summary>Where will the schedule be announced?</summary><p>Official dates, timings, venues, and announcements will be shared here once confirmed by the organizing team.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-row">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span> TECHNOVA</a>
+      <p>Made with 💜 by the TechFest team · College Campus</p>
+      <div class="socials"><a href="#contact">Instagram</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
